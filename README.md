@@ -29,7 +29,13 @@ Cada novo commit na branch principal publica a atualização automaticamente.
 
 ## Usar como aplicativo
 
-O site funciona como app: barra lateral com os módulos e o laboratório, painel com o progresso de quem estuda e navegação rolável no celular. No Chrome ou Edge, o botão **Instalar o app** aparece na barra lateral (ou use o menu do navegador → Instalar). No iPhone, abra no Safari → Compartilhar → **Adicionar à Tela de Início**. Depois da primeira visita, abre também sem internet.
+O site funciona como app: barra lateral com os módulos e o laboratório, painel com o progresso de quem estuda e navegação rolável no celular. Depois da primeira visita, abre também sem internet.
+
+Na primeira visita, um aviso no canto da tela convida a instalar o app (aparece uma vez e não volta depois de fechado; não aparece quando o site já está aberto como app). O guia **Como instalar o app** traz o passo a passo para Android, iPhone/iPad e computador, abre já na aba do aparelho de quem acessa e fica sempre à mão em três lugares: botão **Instalar** na barra do topo, botão **Instalar o app** na barra lateral e link no rodapé. No Chrome e no Edge, o guia mostra também o botão **Instalar agora**, que instala com um toque.
+
+- Android (Chrome): menu ⋮ → **Instalar app** (ou **Adicionar à tela inicial**).
+- iPhone/iPad (Safari): Compartilhar → **Adicionar à Tela de Início**. O app instalado guarda o progresso separado do Safari.
+- Computador: ícone de instalar na barra de endereço (Chrome/Edge) ou **Arquivo → Adicionar ao Dock** (Safari no Mac).
 
 ## Observações
 
