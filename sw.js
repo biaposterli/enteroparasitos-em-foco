@@ -1,7 +1,7 @@
 /* Enteroparasitos em Foco: funciona sem internet depois da primeira visita.
    Estratégia: rede primeiro para a página (pega sempre a versão nova quando há conexão),
    cópia guardada quando está sem rede. Troque VERSAO ao mudar a lista de arquivos. */
-const VERSAO = 'enteroparasitos-v1';
+const VERSAO = 'enteroparasitos-v2';
 const ARQUIVOS = ['./', './index.html', './favicon.svg', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));

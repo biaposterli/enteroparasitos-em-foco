@@ -43,4 +43,6 @@ Na primeira visita, um aviso no canto da tela convida a instalar o app (aparece 
 - No Laminário, o botão **⛶ Tela cheia** (ou a tecla F) mostra só a lâmina e os controles dela; **ESC** sai.
 - Cada atividade tem o botão **Restaurar respostas**, e cada módulo tem **Restaurar o módulo** no fim do sumário (na Bancada, **Recomeçar a bancada**). O botão pede um segundo toque para confirmar e apaga também a previsão e a revisão salvas daquele módulo. As anotações do Laminário não são apagadas.
 - Casos clínicos são fictícios. Tratamentos aparecem apenas em nível didático, sem doses.
-- Ilustrações são esquemas originais desenhados a partir das medidas de referência; simuladores são modelos didáticos.
+- Ilustrações são esquemas originais, desenhados por código (SVG) a partir das medidas de referência; simuladores são modelos didáticos.
+- Morfologia e medidas das formas parasitárias foram conferidas no DPDx (CDC) em 22 dez. 2026. Edições e páginas dos livros seguem marcadas para conferência.
+- As animações da bancada e dos ciclos respeitam a opção “reduzir movimento” do aparelho.
