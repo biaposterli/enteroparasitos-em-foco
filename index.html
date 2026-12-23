@@ -1293,6 +1293,11 @@ html.lm-cheio, html.lm-cheio body{overflow:hidden}
       <p>Cerca de metade dos ovos não alcança a luz intestinal e é levada pelo sangue ao fígado. Lá, os antígenos solúveis do ovo induzem um <b>granuloma</b> com predomínio de resposta Th2 (eosinófilos, macrófagos alternativamente ativados, fibroblastos). O granuloma protege os hepatócitos das toxinas do ovo, mas sua cicatrização deposita colágeno ao redor dos ramos portais: a <b>fibrose periportal</b> (de Symmers). O resultado é hipertensão portal, esplenomegalia, circulação colateral e varizes de esôfago, com risco de hemorragia digestiva.</p>
       <p>Na fase aguda, semanas depois da infecção e em torno do início da oviposição, pode haver a forma toxêmica (febre de Katayama), com febre, eosinofilia elevada e hepatomegalia, mais comum em pessoas que se expõem pela primeira vez, como turistas em áreas endêmicas.</p>
     </div>
+    <div class="painel stack" style="margin-top:14px"><h4>Os vermes adultos: um casal permanente</h4>
+      <div class="row" style="justify-content:space-between"><div class="seg" id="cs-modo"><button type="button" data-m="ext" aria-pressed="true">Superfície</button><button type="button" data-m="int" aria-pressed="false">Anatomia interna</button></div><label class="row small" style="gap:8px"><input type="checkbox" id="cs-rot" checked> Mostrar nomes</label></div>
+      <div style="overflow-x:auto"><svg id="cs-svg" viewBox="0 0 760 370" style="min-width:560px; width:100%; height:auto; display:block" role="img" aria-label="Casal de Schistosoma mansoni: macho com ventosas, tubérculos e canal ginecóforo, onde a fêmea, mais fina e escura, está alojada"></svg></div>
+      <p class="small" id="cs-leg"></p>
+      <p class="small muted">Macho com 6 a 12 mm; fêmea com 7 a 17 mm. Esquema original. A espessura da fêmea e o tamanho do ovo e dos tubérculos foram ampliados para leitura.</p></div>
     <p class="nota read" style="margin-top:12px"><b>Diagnóstico.</b> Kato-Katz (quantitativo, padrão em inquéritos); sedimentação espontânea (HPJ/Lutz); biópsia retal em casos selecionados; sorologia e detecção de antígenos circulantes (como o CCA na urina) para áreas de baixa transmissão. A sensibilidade do Kato-Katz cai muito em cargas baixas, tema da Ferramenta 3.</p>
     <p class="base"><b>Base:</b> Neves, capítulos de <i>Schistosoma mansoni</i> e esquistossomose; Pearce &amp; MacDonald (2002); Ministério da Saúde, Guia de Vigilância em Saúde <span class="conf">conferir edição</span>.</p>
   </section>
@@ -3119,9 +3124,78 @@ const HN_IC = {
 const cercaria = (x, y, k, rot, cls='') => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><g class="${cls}"><path d="M0 7Q2 16 0 26M0 26Q-3 33 -8 37M0 26Q3 33 8 37" fill="none" stroke="#7E6A3A" stroke-width="3" stroke-linecap="round"/><path d="M0 7Q2 16 0 26M0 26Q-3 33 -8 37M0 26Q3 33 8 37" fill="none" stroke="#EADBAE" stroke-width="1.500" stroke-linecap="round"/><path d="M0 -13C5 -12 7 -4 6 2C5 7 2 9 0 9C-2 9 -5 7 -6 2C-7 -4 -5 -12 0 -13Z" fill="url(#ef-ovS-sal)" stroke="#7E6A3A" stroke-width="1"/><circle cy="-9" r="2" fill="#B59A55"/><circle cy="1" r="2" fill="none" stroke="#7E6A3A" stroke-width="1"/></g></g>`;
 const miracidio = (x, y, k, rot) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><g class="ef-vivo"><path d="M0 -15C6 -10 8 -2 7 6C6 13 3 15 0 15C-3 15 -6 13 -7 6C-8 -2 -6 -10 0 -15Z" fill="none" stroke="#7E6A3A" stroke-width="5" stroke-dasharray=".7 1.600" opacity=".8"/><path d="M0 -15C6 -10 8 -2 7 6C6 13 3 15 0 15C-3 15 -6 13 -7 6C-8 -2 -6 -10 0 -15Z" fill="url(#ef-ovS-sal)" stroke="#7E6A3A" stroke-width=".9"/><ellipse cy="-6" rx="2" ry="5" fill="#C5A75B"/><circle cy="6" r="2.400" fill="#B59A55" opacity=".7"/></g></g>`;
 function caramujo(x, y, k){ let e = ''; for(let i=0;i<=70;i++){ const a = i/70*Math.PI*5.200, q = 3+i/70*19; e += (i?'L':'M')+n2(Math.cos(a)*q)+' '+n2(Math.sin(a)*q*.96); } return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-10 20Q-34 22 -38 14Q-34 8 -20 12L14 16Q22 22 10 24Z" fill="#8C7A63" stroke="#4E4133" stroke-width="1"/><path d="M-35 11L-42 0M-31 10L-34 -3" stroke="#4E4133" stroke-width="1.600" stroke-linecap="round"/><circle r="23" fill="url(#ef-tri-sal)" stroke="#4A2E0E" stroke-width="1.500"/><path d="${e}" fill="none" stroke="#4A2E0E" stroke-width="1.800"/><path d="${e}" fill="none" stroke="#F3D9A0" stroke-width=".8" transform="translate(-1 -1.500)" opacity=".7"/>${Array.from({length:22},(_,i)=>{ const a = i/22*6.283; return `<path d="M${n2(Math.cos(a)*16.500)} ${n2(Math.sin(a)*16)}L${n2(Math.cos(a+.1)*22)} ${n2(Math.sin(a+.1)*21.500)}" stroke="#4A2E0E" stroke-width=".6" opacity=".6"/>`; }).join('')}<path d="M-15 -11Q-8 -19 2 -20" stroke="#fff" stroke-width="3" opacity=".45" fill="none" stroke-linecap="round"/></g>`; }
-const casalSm = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${verme([[-34,8],[-22,-6],[-8,-2],[4,9],[18,4],[32,-8]], 11, {f:'#DDC49A', s:'#7E5F35'})}<path d="M-30 -12Q-18 -10 -12 0T6 8T22 0T36 -14" fill="none" stroke="#6E4A2C" stroke-width="3.400" stroke-linecap="round"/><path d="M-30 -12Q-18 -10 -12 0T6 8T22 0T36 -14" fill="none" stroke="#B58A62" stroke-width="1.500" stroke-linecap="round"/><path d="M-20 1Q-10 6 2 13M8 11Q18 6 26 0" stroke="#7E5F35" stroke-width="1.600" fill="none"/></g>`;
+/* ============ casal de Schistosoma mansoni (adultos acasalados) ============
+   Macho: ventosas oral e ventral próximas, corpo achatado que se dobra e forma o canal ginecóforo, tegumento dorsal com tubérculos,
+   6 a 9 testículos logo atrás da ventosa ventral, cecos unidos na metade anterior. Fêmea: mais longa, fina, lisa e escura,
+   ovário na metade anterior, útero curto com 1 ou 2 ovos, vitelária atrás do ovário. Proporção do macho ≈ 9 × 1 mm. */
+function curva(pts, n){ const S = []; for(let i=0;i<pts.length-1;i++) for(let j=0;j<16;j++){ const t=j/16, a=pts[Math.max(0,i-1)], b=pts[i], c=pts[i+1], e=pts[Math.min(pts.length-1,i+2)], f=k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-e[k])*t*t+(3*b[k]-a[k]-3*c[k]+e[k])*t*t*t); S.push([f(0),f(1)]); } S.push(pts[pts.length-1]);
+  const d = [0]; for(let i=1;i<S.length;i++) d.push(d[i-1]+Math.hypot(S[i][0]-S[i-1][0],S[i][1]-S[i-1][1])); const L = d[d.length-1], O = [];
+  for(let i=0,j=0;i<=n;i++){ const q = L*i/n; while(j<d.length-2 && d[j+1]<q) j++; const u = (q-d[j])/((d[j+1]-d[j])||1); O.push([S[j][0]+(S[j+1][0]-S[j][0])*u, S[j][1]+(S[j+1][1]-S[j][1])*u]); }
+  O.L = L; return O; }
+function casalSm(o={}){
+  const int = o.interno, mini = o.mini, N = 180, W = o.W || 68, r = rng(21), C = curva([[138,150],[196,104],[276,96],[352,132],[418,192],[492,236],[574,236],[636,190],[652,128]], N), H = W/2;
+  const F = i => { const a = C[Math.max(0,i-2)], b = C[Math.min(N,i+2)], l = Math.hypot(b[0]-a[0],b[1]-a[1]); return [-(b[1]-a[1])/l, (b[0]-a[0])/l]; };
+  const h = t => t<.1 ? H*(.36+.6*t) : t<.23 ? H*(.42+.58*Math.pow(Math.sin((t-.1)/.13*Math.PI/2),1.3)) : t>.84 ? H*Math.sqrt(Math.max(.004,1-Math.pow((t-.84)/.16,2.3))) : H*(1+.03*Math.sin(t*23));
+  const Q = (t, v) => { const i = Math.min(N,Math.max(0,Math.round(t*N))), n = F(i), w = h(t); return [C[i][0]+n[0]*v*w, C[i][1]+n[1]*v*w]; };
+  const faixa = (t0, t1, a, b, n=90) => { const A = [], B = []; for(let i=0;i<=n;i++){ const t = t0+(t1-t0)*i/n; A.push(Q(t, typeof a==='function' ? a(t) : a)); B.push(Q(t, typeof b==='function' ? b(t) : b)); } return 'M'+A.concat(B.reverse()).map(p=>p.map(n2).join(' ')).join('L')+'Z'; };
+  const linha = (t0, t1, v, n=80) => 'M'+Array.from({length:n+1},(_,i)=>{ const t = t0+(t1-t0)*i/n; return Q(t, typeof v==='function' ? v(t) : v).map(n2).join(' '); }).join('L');
+  const T0 = .185, T1 = .93, fim = t => Math.min(1, Math.max(0,(t-T0)/.05), Math.max(0,(T1-t)/.05));
+  const cor = int ? {b:'#E7B9B4', s:'#8E4A52', e:'#C98089', c:'#C58A8C', l:'#F6DEDA'} : {b:'#EADFC9', s:'#8C7455', e:'#C9B591', c:'#8A6B50', l:'#FBF5E6'};
+  let s = '';
+  if(!mini) s += `<path d="${linha(.02,.98,0)}" transform="translate(5 16)" fill="none" stroke="#3a2a1c" stroke-width="${W*.86}" stroke-linecap="round" opacity=".1"/>`;
+  /* corpo do macho */
+  s += `<path d="${faixa(.012,1,-1,1,160)}" fill="${cor.b}" stroke="${cor.s}" stroke-width="${mini?3:1.3}" stroke-linejoin="round"/><path d="${faixa(.02,.985,-.99,-.7)}" fill="${cor.s}" opacity=".3"/><path d="${faixa(.02,.975,-.7,-.5)}" fill="${cor.s}" opacity=".12"/><path d="${faixa(.03,.96,-.42,-.16)}" fill="#fff" opacity=".4"/>`;
+  /* parede oposta e fundo do canal ginecóforo */
+  const beira = t => .16+.09*Math.sin(t*15+.6), longe = t => .7+.05*Math.sin(t*12);
+  s += `<path d="${faixa(T0-.02,T1+.03,t=>.985-.485*Math.min(1,Math.max(0,(t-T0+.02)/.08),Math.max(0,(T1+.03-t)/.06)),.985)}" fill="${cor.e}" opacity=".75"/>`;
+  s += `<path d="${faixa(T0,T1,t=>beira(t)*1-.02,t=>beira(t)+(longe(t)-beira(t))*fim(t))}" fill="${cor.c}" stroke="${cor.s}" stroke-width="1"/>`;
+  /* fêmea */
+  const f0 = [], nC = 26; for(let i=0;i<=nC;i++){ const t = .235+(.885-.235)*i/nC; f0.push(Q(t, .43+.05*Math.sin(t*14))); }
+  const FP = curva([[104,286],[128,266],[158,250],[190,222],[220,186],[252,150]].concat(f0,[[684,152],[716,186],[704,232],[668,262],[664,296]]), 260), fl = FP.L, fw = W*.115;
+  const fh = u => fw*(u<.03 ? .45+u*12 : u<.2 ? .81+u*.95 : u>.93 ? (1-.6*(u-.93)/.07)*Math.sqrt(Math.max(.02,Math.min(1,(1-u)/.014))) : 1), at = u => FP[Math.round(Math.min(1,Math.max(0,u))*260)];
+  const fN = u => { const a = at(u-.008), b = at(u+.008), l = Math.hypot(b[0]-a[0],b[1]-a[1])||1; return [-(b[1]-a[1])/l,(b[0]-a[0])/l]; }, fQ = (u,v) => { const p = at(u), n = fN(u), w = fh(u); return [p[0]+n[0]*v*w, p[1]+n[1]*v*w]; };
+  const ft = (a,b,f,k=0) => { const m = Math.max(5,Math.round((b-a)*170)); return tira(Array.from({length:m+1},(_,i)=>fQ(a+(b-a)*i/m,k)), q=>f(a+(b-a)*q)); };
+  const femea = () => { let g = `<path d="${tira(FP,fh)}" fill="${int?'#D9A0A6':'#9A7656'}" stroke="${int?'#7E3B45':'#4E3522'}" stroke-width="${mini?2.4:1.1}" stroke-linejoin="round"/>`;
+    /* ceco com pigmento do sangue digerido: escuro, visível por transparência */
+    if(!int){ g += `<path d="${ft(.1,.36,()=>fw*.2,.42)}${ft(.1,.36,()=>fw*.2,-.42)}" fill="#3A2216" opacity=".75"/><path d="${ft(.36,.975,u=>fw*(.42+.16*Math.sin(u*150))*Math.min(1,Math.max(.08,(.975-u)/.05),.4+(u-.36)/.03))}" fill="#2E1A10" opacity=".82"/>`; }
+    else { g += `<path d="${ft(.07,.33,()=>fw*.13,.62)}${ft(.07,.33,()=>fw*.13,-.62)}${ft(.33,.975,u=>fw*(.2+.05*Math.sin(u*120)))}" fill="#4A2A24"/>`;
+      for(let i=0;i<190;i++){ const u = .36+i/190*.6, v = (i%2?1:-1)*(.62+r()*.16), p = fQ(u,v); g += `<ellipse cx="${n2(p[0])}" cy="${n2(p[1])}" rx="${n2(fw*.26)}" ry="${n2(fw*.22)}" fill="#A9552F" stroke="#7A3517" stroke-width=".3"/>`; }
+      g += `<path d="${ft(.275,.325,u=>fw*.62*Math.sin((u-.275)/.05*Math.PI))}" fill="#8E1F48" stroke="#5E0E2C" stroke-width=".7"/><path d="${ft(.115,.275,()=>fw*.3)}" fill="#F3D9D4" stroke="#8E4A52" stroke-width=".6"/>`;
+      const e = at(.215), n = fN(.215), a = Math.atan2(-n[0],n[1])*57.3; g += `<g transform="translate(${n2(e[0])} ${n2(e[1])}) rotate(${n2(a)})"><path d="M2 -3L10 -8L8 -1Z" fill="#E3B341" stroke="#7A5A18" stroke-width=".6"/><ellipse rx="11" ry="${n2(fw*.55)}" fill="#EFC75E" stroke="#7A5A18" stroke-width=".8"/></g>`; }
+    g += `<path d="${ft(.03,.96,()=>fw*.14,-.45)}" fill="#fff" opacity="${int?.4:.34}"/>`;
+    for(const [u,q,k] of [[0,1,0],[.05,1,1.1]]){ const p = fQ(u,k), n = fN(Math.max(.01,u)), a = Math.atan2(-n[0],n[1])*57.3; g += `<ellipse cx="${n2(p[0])}" cy="${n2(p[1])}" rx="${n2(fw*.5*q)}" ry="${n2(fw*.62*q)}" transform="rotate(${n2(a)} ${n2(p[0])} ${n2(p[1])})" fill="${int?'#C98089':'#B08E6A'}" stroke="${int?'#7E3B45':'#4E3522'}" stroke-width=".9"/><circle cx="${n2(p[0])}" cy="${n2(p[1])}" r="${n2(fw*.22)}" fill="#3A2216"/>`; }
+    return g; };
+  s += femea();
+  /* dobra próxima do macho: cobre parte da fêmea ao longo do canal */
+  const lab = t => beira(t) + fim(t)*(.17+.17*Math.sin(t*19-1.1)+.06*Math.sin(t*41));
+  s += `<path d="${faixa(T0,T1,-.2,lab)}" fill="${cor.b}" opacity="${int?.55:1}"/><path d="${faixa(T0,T1,t=>lab(t)-.16,lab)}" fill="${cor.l}" opacity=".85"/><path d="${linha(T0,T1,lab,140)}" fill="none" stroke="${cor.s}" stroke-width="${mini?2.4:1.3}"/><path d="${faixa(T0+.01,T1-.01,-.2,-.05)}" fill="${cor.s}" opacity=".07"/>`;
+  /* tubérculos do dorso: começam atrás da ventosa ventral */
+  if(!int){ const n = mini ? 130 : 900, R = mini ? 4.4 : 2.05; for(let i=0;i<n;i++){ const t = .19+.785*((i*.754878)%1), v = -.97+1.14*((i*.56984)%1), lim = lab(t)-.2; if(v>lim) continue; const p = Q(t,v), k = Math.sqrt(1-Math.min(.86,v*v)), q = R*(.8+r()*.4), g = F(Math.round(t*N)), a = Math.atan2(g[1],g[0])*57.3; s += `<ellipse cx="${n2(p[0])}" cy="${n2(p[1])}" rx="${n2(q*k)}" ry="${n2(q)}" transform="rotate(${n2(a)} ${n2(p[0])} ${n2(p[1])})" fill="#D3BF99" stroke="#A08860" stroke-width="${mini?1:.45}"/>${mini?'':`<circle cx="${n2(p[0]-.6)}" cy="${n2(p[1]-.7)}" r=".6" fill="#fff" opacity=".85"/>`}`; }
+    if(!mini) for(let i=0;i<150;i++){ const p = Q(.2+i/150*.76,-1.015); s += `<circle cx="${n2(p[0])}" cy="${n2(p[1])}" r="1.7" fill="#DCCBA8" stroke="#8C7455" stroke-width=".6"/>`; } }
+  else { /* tubo digestivo do macho: dois cecos que se unem na metade anterior */
+    s += `<g fill="none" stroke="#4A2A24" stroke-linecap="round"><path d="${linha(.03,.1,0,10)}" stroke-width="3"/><path d="${linha(.1,.36,t=>-.62*Math.sin((t-.1)/.26*Math.PI)-.3*(t-.1)/.26,30)}" stroke-width="4.4"/><path d="${linha(.1,.36,t=>.3*Math.sin((t-.1)/.26*Math.PI)-.3*(t-.1)/.26,30)}" stroke-width="4.4"/><path d="${linha(.36,.95,t=>-.3+.1*Math.sin(t*60),120)}" stroke-width="5.4"/></g>`;
+    for(let i=0;i<8;i++){ const p = Q(.205+i*.0155,-.2+(i%2?.1:-.1)); s += `<ellipse cx="${n2(p[0])}" cy="${n2(p[1])}" rx="7.4" ry="5.8" transform="rotate(${i*23} ${n2(p[0])} ${n2(p[1])})" fill="#A8294F" stroke="#6B0F2C" stroke-width=".8"/>`; } }
+  /* ventosas do macho */
+  const v0 = Q(.125,1), g = F(Math.round(.125*N)), vx = [v0[0]+g[0]*13, v0[1]+g[1]*13], ang = Math.atan2(g[1],g[0])*57.3, o0 = Q(.008,0), go = F(2), ao = Math.atan2(go[1],go[0])*57.3-90, m = mini?1.5:1;
+  s += `<path d="${suave([Q(.1,.6),[v0[0]+g[0]*4-g[1]*7,v0[1]+g[1]*4+g[0]*7],[vx[0]-g[1]*9,vx[1]+g[0]*9],[vx[0]+g[1]*9,vx[1]-g[0]*9],[v0[0]+g[0]*4+g[1]*7,v0[1]+g[1]*4-g[0]*7],Q(.152,.6)])}" fill="${cor.b}" stroke="${cor.s}" stroke-width="1.2"/>`;
+  s += `<g transform="translate(${n2(vx[0])} ${n2(vx[1])}) rotate(${n2(ang)}) scale(${m})"><ellipse rx="7" ry="13" fill="${cor.l}" stroke="${cor.s}" stroke-width="1.5"/><ellipse cx="1.8" rx="4" ry="9" fill="${cor.s}" opacity=".85"/><ellipse cx="2.6" rx="2.2" ry="5.6" fill="#3A2216" opacity=".7"/></g>`;
+  s += `<g transform="translate(${n2(o0[0])} ${n2(o0[1])}) rotate(${n2(ao)}) scale(${m})"><path d="M9 -9Q-3 -13 -9 -11.500V11.500Q-3 13 9 9Z" fill="${cor.b}" stroke="${cor.s}" stroke-width="1.2"/><ellipse cx="-9" rx="5" ry="11.500" fill="${cor.l}" stroke="${cor.s}" stroke-width="1.4"/><ellipse cx="-9.600" rx="2.800" ry="7.400" fill="#4E3522"/></g>`;
+  return {s, Q, f:u=>at(u), mm:C.L/9, vx, o0, at:fQ};
+}
+let csInt = false, csRot = true;
+function csRender(){
+  const K_ = casalSm({interno:csInt}), svg = $('#cs-svg'); if(!svg) return;
+  let s = `<rect width="760" height="370" rx="12" fill="#F6F1E7"/><rect width="760" height="370" rx="12" fill="url(#ef-luz)"/>` + K_.s;
+  const L = csInt ? [['Ventosa oral',K_.o0,[58,96],'middle'],['Ventosa ventral',K_.vx,[92,208],'middle'],['Testículos (6 a 9)',K_.Q(.26,-.3),[300,34],'middle'],['Ceco único, após a união',K_.Q(.47,-.3),[486,104],'middle'],['Ovo no útero',K_.f(.215),[232,290],'middle'],['Ovário',K_.f(.3),[338,262],'middle'],['Vitelária',K_.f(.5),[438,304],'middle'],['Fêmea',K_.f(.93),[610,318],'middle']]
+    : [['Ventosa oral',K_.o0,[58,96],'middle'],['Ventosa ventral',K_.vx,[92,208],'middle'],['Macho: dorso com tubérculos',K_.Q(.42,-.6),[452,76],'middle'],['Canal ginecóforo',K_.Q(.565,.5),[400,300],'middle'],['Fêmea: lisa, fina e escura',K_.f(.93),[600,322],'middle'],['Extremidade anterior da fêmea',K_.f(.02),[176,330],'middle']];
+  if(csRot) s += L.map(([t,p,q])=>`<path d="M${n2(p[0])} ${n2(p[1])}L${q[0]} ${q[1]-(q[1]>p[1]?16:-5)}" stroke="#3A2420" stroke-width="1.2"/><circle cx="${n2(p[0])}" cy="${n2(p[1])}" r="3" fill="#fff" stroke="#3A2420" stroke-width="1.2"/>`+tz(q[0],q[1],t,{s:14.5})).join('');
+  s += `<path d="M${n2(738-K_.mm)} 350H738M${n2(738-K_.mm)} 345v10M738 345v10" stroke="#22312F" stroke-width="2.4"/>` + tz(738-K_.mm/2,338,'1 mm',{s:13,c:'#22312F'});
+  svg.innerHTML = s;
+  $('#cs-leg').innerHTML = csInt ? 'Vista por transparência, como em preparação corada. No macho, os cecos se unem na metade anterior do corpo, logo depois do grupo de testículos. Na fêmea, o ovário fica na metade anterior e a vitelária ocupa o corpo atrás dele; o útero é curto e leva um ou dois ovos, já com espículo lateral.' : 'O macho, claro e robusto, é achatado: as bordas do corpo se dobram para a face ventral e formam o canal ginecóforo, onde a fêmea fica alojada. Ela é mais longa e mais fina, e parece escura por causa do pigmento do sangue digerido no intestino.';
+  $$('#cs-modo button').forEach(b=>b.setAttribute('aria-pressed', String((b.dataset.m==='int')===csInt)));
+}
 const TB_VIN = [
-  (x,y) => `<rect x="${x-46}" y="${y-46}" width="92" height="92" fill="#F0CFC6"/><path d="M${x-50} ${y-20}Q${x} ${y-34} ${x+50} ${y-18}V${y+22}Q${x} ${y+8} ${x-50} ${y+24}Z" fill="#8E5A78"/><path d="M${x-50} ${y-14}Q${x} ${y-28} ${x+50} ${y-12}V${y+16}Q${x} ${y+2} ${x-50} ${y+18}Z" fill="#B884A0"/>` + [[-34,-4],[-20,9],[24,8],[36,-6],[2,-15]].map(([a,b],i)=>hemacia(x+a,y+b,4.500,i*30)).join('') + casalSm(x,y,.92),
+  (x,y) => `<rect x="${x-46}" y="${y-46}" width="92" height="92" fill="#F0CFC6"/><path d="M${x-50} ${y-20}Q${x} ${y-34} ${x+50} ${y-18}V${y+22}Q${x} ${y+8} ${x-50} ${y+24}Z" fill="#8E5A78"/><path d="M${x-50} ${y-14}Q${x} ${y-28} ${x+50} ${y-12}V${y+16}Q${x} ${y+2} ${x-50} ${y+18}Z" fill="#B884A0"/>` + [[-34,-4],[-20,9],[24,8],[36,-6],[2,-15]].map(([a,b],i)=>hemacia(x+a,y+b,4.500,i*30)).join('') + `<g transform="translate(${x-49} ${y-21}) scale(.122)">${casalSm({mini:1,W:104}).s}</g>`,
   (x,y) => `<rect x="${x-46}" y="${y-46}" width="92" height="92" fill="#F3EFDC"/>` + detritos(rng(5),7,x,y,40,.4,'sal') + pos(PRO.schisto('sal',rng(4)),x,y,.46,-22),
   (x,y) => `<rect x="${x-46}" y="${y-46}" width="92" height="92" fill="url(#ef-t-agua)"/>` + pos(PRO.schisto('sal',rng(7)),x-12,y+12,.3,-14) + miracidio(x+18,y-14,.95,38) + `<path d="M${x-44} ${y-32}q10 -5 20 0t20 0t20 0t20 0" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>`,
   (x,y) => `<rect x="${x-46}" y="${y-46}" width="92" height="92" fill="url(#ef-t-agua)"/><path d="M${x-46} ${y+30}Q${x} ${y+22} ${x+46} ${y+30}V${y+46}H${x-46}Z" fill="#8A6B45"/>` + caramujo(x+10,y+5,.95) + miracidio(x-28,y-22,.62,120),
@@ -4085,7 +4159,8 @@ function jcRender(){
 function initMod3467(){
   ingRender(); progNovo(); hnRender();
   $('#prog-novo').onclick = progNovo; $$('#c-proglote [data-sp]').forEach(b=>b.onclick = () => progResp(b.dataset.sp));
-  tbRender(); grRender(); ktRender();
+  tbRender(); grRender(); ktRender(); csRender();
+  $$('#cs-modo button').forEach(b=>b.onclick = () => { csInt = b.dataset.m==='int'; csRender(); }); $('#cs-rot').onchange = e => { csRot = e.target.checked; csRender(); };
   $$('#gr-cond button').forEach(b=>b.onclick = () => { grCond = b.dataset.c; $$('#gr-cond button').forEach(x=>x.setAttribute('aria-pressed', x===b)); grRender(); });
   $('#gr-sem').addEventListener('input', grRender); ['#kt-opg','#kt-l'].forEach(s=>$(s).addEventListener('input', ktRender));
   polCtrl(); polRender(); $$('#pol-cen [data-cen]').forEach(b=>b.onclick = () => { if(!POL_CEN[b.dataset.cen]) return; polCen = b.dataset.cen; Object.assign(pol, POL_CEN[polCen]); polRender(); });
